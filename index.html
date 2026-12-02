@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FutShow no Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: um plano de trabalho pra aprovar e postar, direto e didático
+   IDEA: o próprio perfil @futshow.arena depois dos 14 dias, como uma súmula de campeonato
+   PICTURE: celular com o perfil e a grade dos posts novos no gramado verde da marca
+   COLOUR and TYPE: verde gramado da FutShow, lima de placar como único destaque; Big Shoulders nos títulos, Rubik no texto
+   LAYOUT: faixa verde com título e celular; depois calendário, os 14 posts com slides, legenda e tréplica; stories e checklist no fim */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6F1,#0a1d13);--ink:light-dark(#10241A,#E6EFE8);--mut:light-dark(#4E6157,#9fb5a7);--line:light-dark(#d8e2da,#1f3a2a);--card:light-dark(#ffffff,#10291b);--campo:#0B3A24;--lima:#B6E05A;--verde:light-dark(#0A894C,#6fd59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,64px)}h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}h3{font-size:30px}
+h4{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
+p{margin:0 0 10px}
+.top{background:repeating-linear-gradient(90deg,#0B3A24 0 90px,#0D4129 90px 180px);color:#F3F6F1}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.lead{font-size:18px;color:#cfe3d3;max-width:36em;margin:16px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.facts li{border-top:2px solid var(--lima);padding-top:10px;font-size:14px;color:#cfe3d3}
+.facts b{display:block;font:900 40px/1 'Big Shoulders Display';color:#fff}
+.phone{background:#050f09;border-radius:30px;padding:20px 14px 14px;box-shadow:0 0 0 1px #24543a,0 30px 60px rgba(0,0,0,.4);max-width:420px;width:100%;justify-self:center}
+.prof{display:flex;gap:14px;align-items:center;margin:0 4px 12px}
+.prof img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 3px var(--lima)}
+.prof b{font-size:15px}.prof small{display:block;color:#a9c2b1;font-size:12.5px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+.box h3{font-size:24px;margin-bottom:8px}
+.ok h3{color:var(--verde)}.no h3{color:#c2410c}
+.cal{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cal a{display:grid;grid-template-columns:4.2em 3em minmax(0,1fr) auto;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}
+.cal a:hover .t{color:var(--verde)}
+.cal b{font:900 24px/1 'Big Shoulders Display'}.cal .d{color:var(--mut)}.cal .f{color:var(--mut);font-size:14px;white-space:nowrap}
+.post{border-top:1px solid var(--line);padding-top:30px;margin-top:30px}
+.when{font-weight:600;color:var(--verde)}.meta{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.rail img,.rail video{flex:0 0 clamp(200px,22vw,250px);aspect-ratio:4/5;object-fit:cover;border-radius:8px;scroll-snap-align:start;background:#0B3A24}
+.rail .tall,.rail video{aspect-ratio:9/16}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:16px}
+.cap{white-space:pre-wrap;font:15px/1.6 Rubik,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 10px;overflow-wrap:anywhere}
+.cp{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--campo);color:#fff;font:600 15px Rubik;cursor:pointer}
+.cp:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+.frase{font-size:19px;font-weight:600}
+.how{font-size:14.5px;color:var(--mut)}
+.how.gui{background:rgba(227,177,44,.14);border-left:4px solid #E3B12C;padding:10px 12px;border-radius:6px;color:inherit}
+.rail figure{margin:0;flex:none;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start}
+.rail figure>img,.rail figure>video{width:clamp(200px,22vw,250px);flex:none}
+.rail figure a{font:600 12px/1 "IBM Plex Mono",monospace;color:var(--mut);text-decoration:underline}
+.tre{display:flex;gap:8px;flex-wrap:wrap}.tre span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.mud{font-size:14.5px}
+.st{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.st li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.st b{font:900 20px/1.2 'Big Shoulders Display';color:var(--verde)}
+.ask{background:var(--campo);color:#F3F6F1}.ask ol{margin:0;padding-left:22px;max-width:62em}.ask li{margin-bottom:10px;color:#dbe8df}.ask b{color:#fff}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-top:18px}.nav a{color:var(--lima)}
+@media(max-width:900px){.top .wrap,.cols{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cal a{grid-template-columns:4em minmax(0,1fr)}.cal .d{display:none}.cal .f{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<div>
+<h1>14 dias de @futshow.arena, um post por dia</h1>
+<p class="lead">De 03 a 16 de dezembro: carrossel, Reels com frase em cima do drone, meme e prova social. Cada post tem a arte pronta, a legenda pra copiar, o horário e a nota da tréplica de copy (Claude, Gemini e ChatGPT).</p>
+<ul class="facts"><li><b>14</b>posts, 03 a 16/12</li><li><b>4</b>Reels</li><li><b>7</b>carrosséis</li><li><b>2</b>fotos pra compartilhar</li><li><b>+1</b>Reels extra</li></ul>
+<div class="nav"><a href="#calendario">Calendário</a><a href="#d1">Posts</a><a href="#stories">Stories</a><a href="#antes">Antes de postar</a></div>
+</div>
+<div class="phone" aria-label="Como o perfil fica depois dos 14 dias">
+<div class="prof"><img src="logo.png" alt="Logo da Arena FutShow"><div><b>futshow.arena</b><small>Arena Futshow | Locação de quadras<br>6 quadras society · espaço para eventos<br>Rua Inocêncio Tobias, 75 · Barra Funda</small></div></div>
+<div class="grid"><img src="p14_capa.jpg" alt="" loading="lazy"><img src="p13_01.jpg" alt="" loading="lazy"><img src="p12_01.jpg" alt="" loading="lazy"><img src="p11_01.jpg" alt="" loading="lazy"><img src="p10_01.jpg" alt="" loading="lazy"><img src="p09_capa.jpg" alt="" loading="lazy"><img src="p08_01.jpg" alt="" loading="lazy"><img src="p07_01.jpg" alt="" loading="lazy"><img src="p06_01.jpg" alt="" loading="lazy"><img src="p05_capa.jpg" alt="" loading="lazy"><img src="p04_01.jpg" alt="" loading="lazy"><img src="p03_01.jpg" alt="" loading="lazy"><img src="p02_capa.jpg" alt="" loading="lazy"><img src="p01_01.jpg" alt="" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>O que a gente viu antes de montar</h2>
+<div class="two">
+<div class="box"><h3>Como está o perfil</h3><p>2.718 seguidores e 35 posts. Os mais recentes são os dois vídeos do Guilherme; o resto do feed é antigo e espaçado. No Google a arena tem 4,4 estrelas em 597 avaliações.</p><p>Por isso o plano é um post por dia: o perfil precisa parecer vivo pra quem chega pelo anúncio.</p></div>
+<div class="box"><h3>O que os grandes fazem</h3><ul><li><b>Appito:</b> "Como é ser mensalista", "O que oferecemos" e "Últimas datas de dezembro".</li><li><b>Playball:</b> memes de boleiro em formato de post do X e finais com troféu.</li><li><b>Riplay Pompeia:</b> avaliação real do Google na arte ("Quem joga, recomenda") e foto boa de fim de tarde.</li></ul></div>
+<div class="box"><h3>Como usamos isso</h3><ul><li>Mensalista e estrutura em carrossel passo a passo.</li><li>Meme e "tipos de jogador" pra marcar amigo e compartilhar.</li><li>Avaliações reais do Google, com o primeiro nome.</li><li>Frase no meio do Reels em cima de imagem aérea.</li></ul></div>
+</div>
+<div class="two" style="margin-top:20px">
+<div class="box ok"><h3>A gente fala</h3><ul><li>6 quadras society em 2 ambientes</li><li>Todo dia, das 8h à 1h</li><li>Pertinho da estação Barra Funda</li><li>Churrasqueira, bar e vestiário masculino e feminino</li><li>Espaço de evento pra até 700 pessoas</li><li>CTA sempre no WhatsApp (11) 99321-9916</li></ul></div>
+<div class="box no"><h3>A gente evita</h3><ul><li>Cerveja e bebida (regra do CONAR)</li><li>"Todo jogo vira final"</li><li>Preço ou promoção que não existe</li><li>"Ainda temos horário" ou "poucas datas" sem confirmar</li><li>Gíria de internet</li></ul></div>
+<div class="box no"><h3>O que as avaliações reclamam</h3><ul><li>Água: torneira com cadeado e sem bebedouro</li><li>WhatsApp que demora ou não responde</li><li>Estacionamento pago</li></ul><p>Com 14 posts chamando pro WhatsApp, alguém precisa responder rápido. E nenhum post promete água ou estacionamento.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="calendario"><div class="wrap">
+<h2>Calendário</h2>
+<p style="color:var(--mut)">Horários pensados pro boleiro (almoço e começo da noite) e pro RH (manhã de dia útil). Toque num dia pra ir ao post.</p>
+<ul class="cal"><li><a href="#d1"><b>03/12</b><span class="d">qui</span><span class="t">Conheça a Arena FutShow</span><span class="f">Carrossel</span></a></li><li><a href="#d2"><b>04/12</b><span class="d">sex</span><span class="t">Frase 1 · Sexta</span><span class="f">Reels · frase</span></a></li><li><a href="#d3"><b>05/12</b><span class="d">sáb</span><span class="t">Confraternização de fim de ano</span><span class="f">Carrossel</span></a></li><li><a href="#d4"><b>06/12</b><span class="d">dom</span><span class="t">A resenha continua</span><span class="f">Foto única</span></a></li><li><a href="#d5"><b>07/12</b><span class="d">seg</span><span class="t">Bola no celular</span><span class="f">Reels · Guilherme</span></a></li><li><a href="#d6"><b>08/12</b><span class="d">ter</span><span class="t">Como funciona ser mensalista</span><span class="f">Carrossel</span></a></li><li><a href="#d7"><b>09/12</b><span class="d">qua</span><span class="t">Pode faltar jogador</span><span class="f">Foto única</span></a></li><li><a href="#d8"><b>10/12</b><span class="d">qui</span><span class="t">Quem conhece, recomenda (Google)</span><span class="f">Carrossel</span></a></li><li><a href="#d9"><b>11/12</b><span class="d">sex</span><span class="t">A bola na trave</span><span class="f">Reels · Guilherme</span></a></li><li><a href="#d10"><b>12/12</b><span class="d">sáb</span><span class="t">Os 6 tipos de jogador da pelada</span><span class="f">Carrossel</span></a></li><li><a href="#d11"><b>13/12</b><span class="d">dom</span><span class="t">Meme: o jogo acaba às 22h</span><span class="f">Estático · meme</span></a></li><li><a href="#d12"><b>14/12</b><span class="d">seg</span><span class="t">Campeonato da empresa em 2027</span><span class="f">Carrossel</span></a></li><li><a href="#d13"><b>15/12</b><span class="d">ter</span><span class="t">Aniversário nas férias</span><span class="f">Carrossel</span></a></li><li><a href="#d14"><b>16/12</b><span class="d">qua</span><span class="t">Horário fixo pra 2027</span><span class="f">Reels · Guilherme</span></a></li></ul>
+<p style="margin-top:18px;color:var(--mut)">Tréplica: o Claude escreveu, o Gemini e o ChatGPT deram nota post a post (média 7,6 e 8,0 na primeira versão), e a versão abaixo já junta o melhor dos dois. O que mudou em cada post está no próprio post.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<article class="post" id="d1">
+<header><span class="when">03/12 · qui · 12h</span><h3>Conheça a Arena FutShow</h3>
+<p class="meta">Carrossel · Estrutura · fixar no perfil</p></header>
+<div class="rail"><figure><img src="p01_01.jpg" alt="Slide 1 do post 1" loading="lazy"><a href="p01_01.jpg" download>Baixar 01</a></figure><figure><img src="p01_02.jpg" alt="Slide 2 do post 1" loading="lazy"><a href="p01_02.jpg" download>Baixar 02</a></figure><figure><img src="p01_03.jpg" alt="Slide 3 do post 1" loading="lazy"><a href="p01_03.jpg" download>Baixar 03</a></figure><figure><img src="p01_04.jpg" alt="Slide 4 do post 1" loading="lazy"><a href="p01_04.jpg" download>Baixar 04</a></figure><figure><img src="p01_05.jpg" alt="Slide 5 do post 1" loading="lazy"><a href="p01_05.jpg" download>Baixar 05</a></figure><figure><img src="p01_06.jpg" alt="Slide 6 do post 1" loading="lazy"><a href="p01_06.jpg" download>Baixar 06</a></figure><figure><img src="p01_07.jpg" alt="Slide 7 do post 1" loading="lazy"><a href="p01_07.jpg" download>Baixar 07</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Seis quadras society, churrasqueira, bar, vestiário masculino e feminino e espaço pra evento. Tudo no mesmo lugar, pertinho da estação Barra Funda.
+
+A gente abre todo dia, das 8h à 1h. Seja pra uma pelada com os amigos ou pra fechar um horário toda semana, chama a gente no WhatsApp.
+
+📲 (11) 99321-9916
+📍 Rua Inocêncio Tobias, 75 · Barra Funda
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Seis quadras society, churrasqueira, bar, vestiário masculino e feminino e espaço pra evento. Tudo no mesmo lugar, pertinho da estação Barra Funda.
+
+A gente abre todo dia, das 8h à 1h. Seja pra uma pelada com os amigos ou pra fechar um horário toda semana, chama a gente no WhatsApp.
+
+📲 (11) 99321-9916
+📍 Rua Inocêncio Tobias, 75 · Barra Funda
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 7,5</span><span>ChatGPT 8,5</span></p><p class="mud">Capa com a Barra Funda no gancho, vestiário sem tom de escritório e fechamento com pergunta.</p></div></div>
+</article>
+<article class="post" id="d2">
+<header><span class="when">04/12 · sex · 18h</span><h3>Frase 1 · Sexta</h3>
+<p class="meta">Reels · frase · Comunidade</p></header>
+<div class="rail reel"><figure><video src="p02.mp4" poster="p02_capa.jpg" controls muted playsinline loop preload="none"></video><a href="p02.mp4" download>Baixar vídeo</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Acabou a semana de trabalho? Junta a turma e vem jogar. ⚽
+
+A gente abre até 1h. Chama no WhatsApp e vê os horários de hoje: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Acabou a semana de trabalho? Junta a turma e vem jogar. ⚽
+
+A gente abre até 1h. Chama no WhatsApp e vê os horários de hoje: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div><h4>Frase do Reels</h4><p class="frase">Sexta-feira só começa de verdade depois que a bola rola.</p><p class="how"><b>Como subir:</b> o vídeo já está pronto, com a frase no meio. No Instagram, escolha um áudio em alta de futebol na hora de postar (a música entra pelo app, assim não tem problema de direitos). Quando vierem os takes de drone da arena, troque as imagens e mantenha a mesma frase.</p>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 6,0</span><span>ChatGPT 7,5</span></p><p class="mud">Frase da sugestão do Gemini e legenda sem &quot;manda a resenha pra cá&quot;.</p></div></div>
+</article>
+<article class="post" id="d3">
+<header><span class="when">05/12 · sáb · 10h</span><h3>Confraternização de fim de ano</h3>
+<p class="meta">Carrossel · Evento / RH</p></header>
+<div class="rail"><figure><img src="p03_01.jpg" alt="Slide 1 do post 3" loading="lazy"><a href="p03_01.jpg" download>Baixar 01</a></figure><figure><img src="p03_02.jpg" alt="Slide 2 do post 3" loading="lazy"><a href="p03_02.jpg" download>Baixar 02</a></figure><figure><img src="p03_03.jpg" alt="Slide 3 do post 3" loading="lazy"><a href="p03_03.jpg" download>Baixar 03</a></figure><figure><img src="p03_04.jpg" alt="Slide 4 do post 3" loading="lazy"><a href="p03_04.jpg" download>Baixar 04</a></figure><figure><img src="p03_05.jpg" alt="Slide 5 do post 3" loading="lazy"><a href="p03_05.jpg" download>Baixar 05</a></figure><figure><img src="p03_06.jpg" alt="Slide 6 do post 3" loading="lazy"><a href="p03_06.jpg" download>Baixar 06</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Ainda procurando lugar pra confraternização da empresa?
+
+Aqui na FutShow quem gosta de jogar vai pra quadra, quem prefere conversar fica na churrasqueira. O espaço de evento recebe até 700 pessoas, pertinho da estação Barra Funda.
+
+Conta pra gente quantas pessoas vão e veja as datas disponíveis em dezembro pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #confraternizacao #festadafirma</pre><button class="cp" data-t="Ainda procurando lugar pra confraternização da empresa?
+
+Aqui na FutShow quem gosta de jogar vai pra quadra, quem prefere conversar fica na churrasqueira. O espaço de evento recebe até 700 pessoas, pertinho da estação Barra Funda.
+
+Conta pra gente quantas pessoas vão e veja as datas disponíveis em dezembro pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #confraternizacao #festadafirma">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,5</span><span>ChatGPT 7,5</span></p><p class="mud">Capa em pergunta, sem repetir &quot;dá tempo&quot; no fim e sem prometer data livre.</p></div></div>
+</article>
+<article class="post" id="d4">
+<header><span class="when">06/12 · dom · 18h</span><h3>A resenha continua</h3>
+<p class="meta">Foto única · Resenha</p></header>
+<div class="rail"><figure><img src="p04_01.jpg" alt="Slide 1 do post 4" loading="lazy"><a href="p04_01.jpg" download>Baixar 01</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Aqui na FutShow a gente tem churrasqueira e bar do lado da quadra pra reunir os amigos.
+
+Marca o parceiro que nunca é o primeiro a ir embora. 👇
+
+📲 Reserva no WhatsApp: (11) 99321-9916
+
+Beba com moderação. Venda proibida para menores de 18 anos.
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Aqui na FutShow a gente tem churrasqueira e bar do lado da quadra pra reunir os amigos.
+
+Marca o parceiro que nunca é o primeiro a ir embora. 👇
+
+📲 Reserva no WhatsApp: (11) 99321-9916
+
+Beba com moderação. Venda proibida para menores de 18 anos.
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,0</span><span>ChatGPT 7,0</span></p><p class="mud">Saiu &quot;terceiro tempo&quot;: os dois leram como bebida ligada ao esporte (CONAR). Arte e legenda pela sugestão do ChatGPT, aviso legível na arte.</p></div></div>
+</article>
+<article class="post" id="d5">
+<header><span class="when">07/12 · seg · 19h</span><h3>Bola no celular</h3>
+<p class="meta">Reels · Guilherme · Avulso</p></header>
+<div class="rail reel"><figure><img src="p05_capa.jpg" alt="Capa do Reels: Foi mal aí, rapaziada" class="tall" loading="lazy"><a href="p05_capa.jpg" download>Baixar capa</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Era pra mostrar a quadra. O chute saiu um pouco errado. 😂
+
+Marca o amigo que chuta assim. Quer trazer a turma pra jogar essa semana? Chama no WhatsApp e vê os horários avulsos: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Era pra mostrar a quadra. O chute saiu um pouco errado. 😂
+
+Marca o amigo que chuta assim. Quer trazer a turma pra jogar essa semana? Chama no WhatsApp e vê os horários avulsos: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div><p class="how gui"><b>Vídeo do Guilherme:</b> Vídeo do Guilherme com a bola acertando o celular (pacote de anúncios). Vai orgânico, como foi gravado: sem corte e sem música. Só entra a capa. Use a capa ao lado.</p>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 5,5</span><span>ChatGPT 8,0</span></p><p class="mud">Legenda liga a piada do vídeo ao convite, sem prometer horário livre todo dia.</p></div></div>
+</article>
+<article class="post" id="d6">
+<header><span class="when">08/12 · ter · 12h</span><h3>Como funciona ser mensalista</h3>
+<p class="meta">Carrossel · Mensalista</p></header>
+<div class="rail"><figure><img src="p06_01.jpg" alt="Slide 1 do post 6" loading="lazy"><a href="p06_01.jpg" download>Baixar 01</a></figure><figure><img src="p06_02.jpg" alt="Slide 2 do post 6" loading="lazy"><a href="p06_02.jpg" download>Baixar 02</a></figure><figure><img src="p06_03.jpg" alt="Slide 3 do post 6" loading="lazy"><a href="p06_03.jpg" download>Baixar 03</a></figure><figure><img src="p06_04.jpg" alt="Slide 4 do post 6" loading="lazy"><a href="p06_04.jpg" download>Baixar 04</a></figure><figure><img src="p06_05.jpg" alt="Slide 5 do post 6" loading="lazy"><a href="p06_05.jpg" download>Baixar 05</a></figure><figure><img src="p06_06.jpg" alt="Slide 6 do post 6" loading="lazy"><a href="p06_06.jpg" download>Baixar 06</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Toda semana é a mesma luta pra achar quadra? Com horário de mensalista, o dia e a hora da sua turma ficam reservados.
+
+Funciona assim: você escolhe o dia e a hora, fecha com a gente no WhatsApp e é só aparecer pra jogar.
+
+📲 WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #mensalista</pre><button class="cp" data-t="Toda semana é a mesma luta pra achar quadra? Com horário de mensalista, o dia e a hora da sua turma ficam reservados.
+
+Funciona assim: você escolhe o dia e a hora, fecha com a gente no WhatsApp e é só aparecer pra jogar.
+
+📲 WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #mensalista">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,5</span><span>ChatGPT 9,0</span></p><p class="mud">Tirou o &quot;ninguém pega o seu horário&quot; e o último slide fala da dor de procurar quadra.</p></div></div>
+</article>
+<article class="post" id="d7">
+<header><span class="when">09/12 · qua · 12h</span><h3>Pode faltar jogador</h3>
+<p class="meta">Foto única · Comunidade</p></header>
+<div class="rail"><figure><img src="p07_01.jpg" alt="Slide 1 do post 7" loading="lazy"><a href="p07_01.jpg" download>Baixar 01</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Joga no grupo da pelada e vê quem corre pra confirmar primeiro. ⚽
+
+Quer um horário fixo toda semana pra sua turma? Chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Joga no grupo da pelada e vê quem corre pra confirmar primeiro. ⚽
+
+Quer um horário fixo toda semana pra sua turma? Chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,5</span><span>ChatGPT 8,5</span></p><p class="mud">A frase do ChatGPT virou foto única pra mandar no grupo; legenda com o gancho de compartilhamento do Gemini.</p></div></div>
+</article>
+<article class="post" id="d8">
+<header><span class="when">10/12 · qui · 12h</span><h3>Quem conhece, recomenda (Google)</h3>
+<p class="meta">Carrossel · Prova social</p></header>
+<div class="rail"><figure><img src="p08_01.jpg" alt="Slide 1 do post 8" loading="lazy"><a href="p08_01.jpg" download>Baixar 01</a></figure><figure><img src="p08_02.jpg" alt="Slide 2 do post 8" loading="lazy"><a href="p08_02.jpg" download>Baixar 02</a></figure><figure><img src="p08_03.jpg" alt="Slide 3 do post 8" loading="lazy"><a href="p08_03.jpg" download>Baixar 03</a></figure><figure><img src="p08_04.jpg" alt="Slide 4 do post 8" loading="lazy"><a href="p08_04.jpg" download>Baixar 04</a></figure><figure><img src="p08_05.jpg" alt="Slide 5 do post 8" loading="lazy"><a href="p08_05.jpg" download>Baixar 05</a></figure><figure><img src="p08_06.jpg" alt="Slide 6 do post 8" loading="lazy"><a href="p08_06.jpg" download>Baixar 06</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">De quem joga toda semana a quem escolheu a gente pra comemorar uma data especial. Obrigado pela confiança de cada um que deixou a avaliação no Google. 🙏
+
+Ainda não conhece a Arena? Chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="De quem joga toda semana a quem escolheu a gente pra comemorar uma data especial. Obrigado pela confiança de cada um que deixou a avaliação no Google. 🙏
+
+Ainda não conhece a Arena? Chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,0</span><span>ChatGPT 8,5</span></p><p class="mud">Capa cobre jogo e evento; trocado o depoimento com erro de português por outro trecho real.</p></div></div>
+</article>
+<article class="post" id="d9">
+<header><span class="when">11/12 · sex · 18h</span><h3>A bola na trave</h3>
+<p class="meta">Reels · Guilherme · Avulso</p></header>
+<div class="rail reel"><figure><img src="p09_capa.jpg" alt="Capa do Reels: Essa até o goleiro achou que entrou" class="tall" loading="lazy"><a href="p09_capa.jpg" download>Baixar capa</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Tem chute que a gente já sai comemorando. ⚽
+
+Vai jogar hoje? Chama no WhatsApp e vê os horários de sexta: (11) 99321-9916
+Todo dia, das 8h à 1h, pertinho da estação Barra Funda.
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Tem chute que a gente já sai comemorando. ⚽
+
+Vai jogar hoje? Chama no WhatsApp e vê os horários de sexta: (11) 99321-9916
+Todo dia, das 8h à 1h, pertinho da estação Barra Funda.
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div><p class="how gui"><b>Vídeo do Guilherme:</b> Vídeo do Guilherme da bola na trave (pacote de anúncios), lapidado pro Instagram: gancho nos 2 primeiros segundos, legenda grande e som nivelado. Use a capa ao lado.</p>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 5,0</span><span>ChatGPT 6,0</span></p><p class="mud">Capa conversa com o lance; legenda sem perguntar se ainda tem horário.</p></div></div>
+</article>
+<article class="post" id="d10">
+<header><span class="when">12/12 · sáb · 11h</span><h3>Os 6 tipos de jogador da pelada</h3>
+<p class="meta">Carrossel · Comunidade</p></header>
+<div class="rail"><figure><img src="p10_01.jpg" alt="Slide 1 do post 10" loading="lazy"><a href="p10_01.jpg" download>Baixar 01</a></figure><figure><img src="p10_02.jpg" alt="Slide 2 do post 10" loading="lazy"><a href="p10_02.jpg" download>Baixar 02</a></figure><figure><img src="p10_03.jpg" alt="Slide 3 do post 10" loading="lazy"><a href="p10_03.jpg" download>Baixar 03</a></figure><figure><img src="p10_04.jpg" alt="Slide 4 do post 10" loading="lazy"><a href="p10_04.jpg" download>Baixar 04</a></figure><figure><img src="p10_05.jpg" alt="Slide 5 do post 10" loading="lazy"><a href="p10_05.jpg" download>Baixar 05</a></figure><figure><img src="p10_06.jpg" alt="Slide 6 do post 10" loading="lazy"><a href="p10_06.jpg" download>Baixar 06</a></figure><figure><img src="p10_07.jpg" alt="Slide 7 do post 10" loading="lazy"><a href="p10_07.jpg" download>Baixar 07</a></figure><figure><img src="p10_08.jpg" alt="Slide 8 do post 10" loading="lazy"><a href="p10_08.jpg" download>Baixar 08</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Toda pelada tem essas figuras. Qual delas é você? Comenta o número. 👇
+
+E pro organizador que resolve tudo: fecha um horário fixo com a gente e tem uma preocupação a menos.
+📲 WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #pelada #futebolraiz</pre><button class="cp" data-t="Toda pelada tem essas figuras. Qual delas é você? Comenta o número. 👇
+
+E pro organizador que resolve tudo: fecha um horário fixo com a gente e tem uma preocupação a menos.
+📲 WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #pelada #futebolraiz">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 9,0</span><span>ChatGPT 9,5</span></p><p class="mud">&quot;Goleiro improvisado&quot; no lugar de &quot;goleiro de linha&quot; e convite ao organizador no fim.</p></div></div>
+</article>
+<article class="post" id="d11">
+<header><span class="when">13/12 · dom · 18h</span><h3>Meme: o jogo acaba às 22h</h3>
+<p class="meta">Estático · meme · Comunidade</p></header>
+<div class="rail"><figure><img src="p11_01.jpg" alt="Slide 1 do post 11" loading="lazy"><a href="p11_01.jpg" download>Baixar 01</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">A pelada tem hora pra acabar. A conversa depois do jogo é outra história. 😂
+
+Marca aquele parceiro que jura que volta cedo. E se for reunir a turma, chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="A pelada tem hora pra acabar. A conversa depois do jogo é outra história. 😂
+
+Marca aquele parceiro que jura que volta cedo. E se for reunir a turma, chama a gente no WhatsApp: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,0</span><span>ChatGPT 9,0</span></p><p class="mud">Arte mantida. Legenda nova, com o CTA entrando natural depois da piada.</p></div></div>
+</article>
+<article class="post" id="d12">
+<header><span class="when">14/12 · seg · 10h</span><h3>Campeonato da empresa em 2027</h3>
+<p class="meta">Carrossel · Evento / RH</p></header>
+<div class="rail"><figure><img src="p12_01.jpg" alt="Slide 1 do post 12" loading="lazy"><a href="p12_01.jpg" download>Baixar 01</a></figure><figure><img src="p12_02.jpg" alt="Slide 2 do post 12" loading="lazy"><a href="p12_02.jpg" download>Baixar 02</a></figure><figure><img src="p12_03.jpg" alt="Slide 3 do post 12" loading="lazy"><a href="p12_03.jpg" download>Baixar 03</a></figure><figure><img src="p12_04.jpg" alt="Slide 4 do post 12" loading="lazy"><a href="p12_04.jpg" download>Baixar 04</a></figure><figure><img src="p12_05.jpg" alt="Slide 5 do post 12" loading="lazy"><a href="p12_05.jpg" download>Baixar 05</a></figure><figure><img src="p12_06.jpg" alt="Slide 6 do post 12" loading="lazy"><a href="p12_06.jpg" download>Baixar 06</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Que tal colocar um campeonato de futebol no calendário da sua empresa em 2027?
+
+São seis quadras society e estrutura pra reunir jogadores, torcida e colegas de trabalho, inclusive na premiação, no nosso espaço de evento pra até 700 pessoas.
+
+Conta pra gente quantos times vão participar e veja as datas pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #rh #campeonatocorporativo</pre><button class="cp" data-t="Que tal colocar um campeonato de futebol no calendário da sua empresa em 2027?
+
+São seis quadras society e estrutura pra reunir jogadores, torcida e colegas de trabalho, inclusive na premiação, no nosso espaço de evento pra até 700 pessoas.
+
+Conta pra gente quantos times vão participar e veja as datas pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #rh #campeonatocorporativo">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,5</span><span>ChatGPT 8,5</span></p><p class="mud">Saiu &quot;a final vira festa&quot; (perto do slogan vetado); a casa oferece estrutura e datas, sem prometer organização completa.</p></div></div>
+</article>
+<article class="post" id="d13">
+<header><span class="when">15/12 · ter · 12h</span><h3>Aniversário nas férias</h3>
+<p class="meta">Carrossel · Aniversário</p></header>
+<div class="rail"><figure><img src="p13_01.jpg" alt="Slide 1 do post 13" loading="lazy"><a href="p13_01.jpg" download>Baixar 01</a></figure><figure><img src="p13_02.jpg" alt="Slide 2 do post 13" loading="lazy"><a href="p13_02.jpg" download>Baixar 02</a></figure><figure><img src="p13_03.jpg" alt="Slide 3 do post 13" loading="lazy"><a href="p13_03.jpg" download>Baixar 03</a></figure><figure><img src="p13_04.jpg" alt="Slide 4 do post 13" loading="lazy"><a href="p13_04.jpg" download>Baixar 04</a></figure><figure><img src="p13_05.jpg" alt="Slide 5 do post 13" loading="lazy"><a href="p13_05.jpg" download>Baixar 05</a></figure><figure><img src="p13_06.jpg" alt="Slide 6 do post 13" loading="lazy"><a href="p13_06.jpg" download>Baixar 06</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Seu filho ou sua filha adora futebol? Que tal comemorar o aniversário dentro de campo?
+
+Aqui a criançada joga bola enquanto a família fica na churrasqueira, do lado da quadra.
+
+Conta pra gente quantos convidados você pretende reunir e veja as datas pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #aniversarioinfantil</pre><button class="cp" data-t="Seu filho ou sua filha adora futebol? Que tal comemorar o aniversário dentro de campo?
+
+Aqui a criançada joga bola enquanto a família fica na churrasqueira, do lado da quadra.
+
+Conta pra gente quantos convidados você pretende reunir e veja as datas pelo WhatsApp.
+📲 (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #aniversarioinfantil">Copiar legenda</button></div>
+<div>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 7,5</span><span>ChatGPT 7,0</span></p><p class="mud">Fala com os pais e com meninos e meninas; sem &quot;janeiro enche rápido&quot;; depoimento novo, sem repetir o do post 8.</p></div></div>
+</article>
+<article class="post" id="d14">
+<header><span class="when">16/12 · qua · 19h</span><h3>Horário fixo pra 2027</h3>
+<p class="meta">Reels · Guilherme · Mensalista</p></header>
+<div class="rail reel"><figure><img src="p14_capa.jpg" alt="Capa do Reels: A pelada de 2027 já tem horário fixo?" class="tall" loading="lazy"><a href="p14_capa.jpg" download>Baixar capa</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Antes de todo mundo entrar de férias, já combina com a turma o dia da pelada de 2027.
+
+Com horário mensal, vocês jogam toda semana no mesmo dia e na mesma hora, pertinho da estação Barra Funda.
+
+📲 WhatsApp: (11) 99321-9916
+📍 Rua Inocêncio Tobias, 75 · Barra Funda
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #mensalista</pre><button class="cp" data-t="Antes de todo mundo entrar de férias, já combina com a turma o dia da pelada de 2027.
+
+Com horário mensal, vocês jogam toda semana no mesmo dia e na mesma hora, pertinho da estação Barra Funda.
+
+📲 WhatsApp: (11) 99321-9916
+📍 Rua Inocêncio Tobias, 75 · Barra Funda
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow #mensalista">Copiar legenda</button></div>
+<div><p class="how gui"><b>Vídeo do Guilherme:</b> Vídeo do Guilherme sobre mensalista (pacote de anúncios), lapidado pro Instagram: corte em 9:16, gancho escrito nos 2 primeiros segundos, legenda grande e som nivelado. Use a capa ao lado.</p>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 8,0</span><span>ChatGPT 7,5</span></p><p class="mud">Tirou a escassez sem dado (&quot;os horários somem&quot;) e trouxe a estação pro argumento.</p></div></div>
+</article>
+</div></section>
+
+<section class="band" id="extras" style="padding-top:0"><div class="wrap">
+<h2>Reels extra</h2>
+<p style="color:var(--mut);max-width:62ch">Um Reels pronto fora do calendário. Serve pra cobrir um dia em que o post planejado não puder sair, ou pra rodar como anúncio.</p>
+<article class="post" id="d16">
+<header><span class="when">Extra · use quando faltar post</span><h3>Reels extra · Domingo</h3>
+<p class="meta">Reels · frase · Sábado e domingo</p></header>
+<div class="rail reel"><figure><video src="p16.mp4" poster="p16_capa.jpg" controls muted playsinline loop preload="none"></video><a href="p16.mp4" download>Baixar vídeo</a></figure></div>
+<div class="cols"><div><h4>Legenda</h4><pre class="cap">Uma pelada, os amigos de sempre e aquela conversa depois do jogo. ⚽
+
+A gente abre domingo também, das 8h à 1h. Chama no WhatsApp e vê os horários: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow</pre><button class="cp" data-t="Uma pelada, os amigos de sempre e aquela conversa depois do jogo. ⚽
+
+A gente abre domingo também, das 8h à 1h. Chama no WhatsApp e vê os horários: (11) 99321-9916
+
+#futebolsociety #barrafunda #pompeia #quadrasociety #futshow">Copiar legenda</button></div>
+<div><h4>Frase do Reels</h4><p class="frase">Domingo é dia de rever os amigos e discutir aquele gol que ninguém gravou.</p><p class="how"><b>Como subir:</b> o vídeo já está pronto, com a frase no meio. No Instagram, escolha um áudio em alta de futebol na hora de postar (a música entra pelo app, assim não tem problema de direitos). Quando vierem os takes de drone da arena, troque as imagens e mantenha a mesma frase.</p>
+<h4>Tréplica</h4><p class="tre"><span>Gemini 4,5</span><span>ChatGPT 6,5</span></p><p class="mud">Frase trocada pela do ChatGPT: o gol que ninguém gravou.</p></div></div>
+</article>
+</div></section>
+<section class="band" id="stories"><div class="wrap">
+<h2>Stories do dia</h2>
+<p style="color:var(--mut)">Um ou dois por dia, sempre com a figurinha de link pro WhatsApp. Os vídeos de 10 segundos são gravados no celular, na hora.</p>
+<ul class="st"><li><b>03/12</b>Enquete: &quot;Você joga de manhã ou de noite?&quot; + figurinha de link pro WhatsApp.</li><li><b>04/12</b>Repost do Reels de sexta + contagem regressiva &quot;Sexta tem jogo&quot;.</li><li><b>05/12</b>Caixinha pro RH: &quot;Quantas pessoas vão na confra da sua empresa?&quot;</li><li><b>06/12</b>Repost da foto da resenha + enquete &quot;Você é o primeiro a ir embora? Sim / Nunca&quot;.</li><li><b>07/12</b>Repost do vídeo do Guilherme + caixinha &quot;Já levou bolada no celular?&quot;</li><li><b>08/12</b>Quiz: &quot;Quantas vezes por mês sua turma joga?&quot; 1 · 2 · 4 · toda semana.</li><li><b>09/12</b>Repost da foto &quot;Pode faltar jogador&quot; + &quot;marca quem não falta&quot;.</li><li><b>10/12</b>Print de uma avaliação de 5 estrelas + link do Google pra avaliar.</li><li><b>11/12</b>Repost do Reels da trave + figurinha de link do WhatsApp.</li><li><b>12/12</b>Enquete com os números 1 a 6: &quot;Qual tipo de jogador é você?&quot;</li><li><b>13/12</b>Repost do meme + enquete &quot;Você volta cedo? Sim / Nunca&quot;.</li><li><b>14/12</b>Caixinha: &quot;Sua empresa faria um campeonato em 2027?&quot;</li><li><b>15/12</b>Enquete: &quot;Aniversário em janeiro ou fevereiro?&quot; + link do WhatsApp.</li><li><b>16/12</b>Contagem &quot;2027&quot; + link do WhatsApp pra fechar o horário fixo.</li></ul>
+</div></section>
+
+<section class="band ask" id="antes"><div class="wrap">
+<h2>Antes de postar</h2>
+<ol>
+<li><b>Drone:</b> trocar as imagens dos 3 Reels de frase pelos takes de drone da arena, mantendo a frase. As artes usam foto de banco de imagem (Unsplash) onde ainda não temos foto boa da casa; troque por foto real quando tiver.</li>
+<li><b>Confirmar com a Fátima:</b> que dá pra montar brinquedo no aniversário, se a casa organiza o campeonato da empresa ou só cede quadra e datas, e se já tem horário de mensalista pra 2027.</li>
+<li><b>WhatsApp:</b> alguém responde em poucos minutos nos dias de post. É a reclamação que mais aparece no Google.</li>
+<li><b>Música:</b> nos Reels de frase, escolher um áudio em alta na hora de postar. O Reels da bola no celular vai sem música, do jeito que foi gravado.</li>
+<li><b>Fixar</b> o post de 03/12 (estrutura) no topo do perfil.</li>
+<li><b>Número antigo:</b> o post "Sua arena de futebol completa" mostra (11) 99232-9916, diferente do número da bio. Vale arquivar ou corrigir.</li>
+</ol>
+</div></section>
+
+<script>
+{
+ for (const b of document.querySelectorAll('.cp')) {
+  b.addEventListener('click', async () => {
+   const old = b.textContent;
+   try { await navigator.clipboard.writeText(b.dataset.t); b.textContent = 'Copiado'; }
+   catch (e) { b.textContent = 'Selecione e copie o texto acima'; }
+   setTimeout(() => { b.textContent = old; }, 2200);
+  });
+ }
+}
+</script>
+</body>
+</html>
